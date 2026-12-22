@@ -2,7 +2,9 @@
 
 :root {
   --dark: #160C31;
+  --darkT: #160C3140;
   --black-violet: #351D74;
+  --black-violetT: #351D7480;
   --dark-violet: #532DB7; 
   --juststudio-ultra-violet: #6E3BF3;
   --light-violet: #7B4DF4;
@@ -10,6 +12,7 @@
   --white-violet: #BBA3FA;
   --light: #D5C6FA;
   --white: #EBE5FA;
+  --whiteT: #EBE5FA40;
 
   --blue: #D4EEFF50;
   --pink: #F5BCF750;
@@ -97,4 +100,41 @@ p {
 
 ::-webkit-scrollbar-track:hover {
   background: var(--dark);
+}
+
+.white {
+  background-color: var(--whiteT);
+  align-items: stretch !important;
+  padding: 16px;
+  margin-block: 16px;
+  padding-block: 64px;
+}
+.white .flex2 {
+  justify-content: space-between;
+}
+
+.flex:not(:first-of-type) {
+  max-height: max-content;
+}
+
+hr {
+  opacity: 0.5;
+}
+
+mark {
+  background-color: var(--juststudio-ultra-violet);
+  color: var(--light);
+  font-weight: 900;
+  text-wrap-style: pretty;
+}
+code {
+  background-color: var(--whiteT);
+  font-family: var(--f-code) !important;
+}
+mark, code {
+  padding-inline: 4px;
+}
+
+.black {
+  background-color: var(--dark);
 }
