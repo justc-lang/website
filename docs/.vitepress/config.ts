@@ -45,7 +45,20 @@ export default withMermaid(defineConfig({
     locales: {
         root: {
             label: 'English',
-            lang: 'en'
+            lang: 'en',
+            themeConfig: {
+                nav: [
+                    {
+                        text: 'Terminology',
+                        items: [
+                            {
+                                text: 'Semi-Bytecode',
+                                link: '/terminology/semi-bytecode'
+                            }
+                        ]
+                    }
+                ]
+            }
         },
         ru: {
             label: 'Русский',
