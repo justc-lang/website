@@ -52,6 +52,7 @@ export default withMermaid(defineConfig({
                     {
                         text: 'Terminology',
                         base: '/terminology/',
+                        collapsed: true,
                         items: [
                             {
                                 text: 'Semi-Bytecode',
