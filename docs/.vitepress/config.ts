@@ -47,13 +47,15 @@ export default withMermaid(defineConfig({
             label: 'English',
             lang: 'en',
             themeConfig: {
-                nav: [
+                nav: [],
+                sidebar: [
                     {
                         text: 'Terminology',
+                        base: '/terminology/',
                         items: [
                             {
                                 text: 'Semi-Bytecode',
-                                link: '/terminology/semi-bytecode'
+                                link: 'semi-bytecode'
                             }
                         ]
                     }
