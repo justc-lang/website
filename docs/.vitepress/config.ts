@@ -6,7 +6,7 @@ import justo from './justo';
 
 export default withMermaid(defineConfig({
     title: 'JUSTC',
-    description: 'A powerful scripting language designed for automation',
+    description: 'A powerful scripting language designed for automation.',
     themeConfig: {
         search: {
             provider: 'local',
@@ -73,7 +73,29 @@ export default withMermaid(defineConfig({
         ru: {
             label: 'Русский',
             lang: 'ru',
-            link: '/ru/'
+            link: '/ru/',
+            description: 'Мощный скриптовый язык программирования, разработанный для автоматизации.',
+            themeConfig: {
+                nav: [],
+                sidebar: [
+                    {
+                        text: 'Документация',
+                        link: '/ru/'
+                    },
+                    {
+                        text: 'Терминология',
+                        link: '/',
+                        base: '/terminology',
+                        collapsed: true,
+                        items: [
+                            {
+                                text: 'Квазибайткод',
+                                link: '/semi-bytecode'
+                            }
+                        ]
+                    }
+                ]
+            }
         }
     },
     head: [
@@ -95,6 +117,7 @@ export default withMermaid(defineConfig({
             justo
         ],
         codeTransformers: [
+            /* @ts-ignore */
             transformerTwoslash()
         ],
     },
