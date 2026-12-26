@@ -30,7 +30,7 @@ function App() {
             <h1 className='c' id='justc'>JUSTC</h1>
             <p className='rb c desc'>A powerful scripting language designed for automation.</p>
             <div className='flex2' style={{marginTop: '16px'}}>
-              <a className='btn' data-text="Get started" href='/docs/'>Get started</a>
+              <a className='btn' data-text="Get started" href='/book/'>Get started</a>
               <a className='btn2' data-text="News" href='/news/'>News</a>
             </div>
           </div>

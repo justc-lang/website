@@ -13,9 +13,9 @@ dist-ssr
 *.local
 package-lock.json
 
-docs/.vitepress/cache/*
-docs/.vitepress/dist/*
-docs/public/*
+book/.vitepress/cache/*
+book/.vitepress/dist/*
+book/public/*
 
 # Editor directories and files
 .vscode/*
