@@ -51,7 +51,7 @@ export default withMermaid(defineConfig({
                 sidebar: [
                     {
                         text: 'Terminology',
-                        link: '/terminology/',
+                        link: '',
                         base: '/terminology/',
                         collapsed: true,
                         items: [
