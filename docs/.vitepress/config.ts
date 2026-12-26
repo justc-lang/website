@@ -85,7 +85,7 @@ export default withMermaid(defineConfig({
                     {
                         text: 'Терминология',
                         link: '/',
-                        base: '/terminology',
+                        base: '/ru/terminology',
                         collapsed: true,
                         items: [
                             {
