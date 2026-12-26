@@ -3,8 +3,7 @@
   "name": "justc",
   "scopeName": "source.justc",
   "aliases": [
-    "JUSTC",
-    "justc"
+    "JUSTC"
   ],
   "fileTypes": [
     "justc",

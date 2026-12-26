@@ -3,8 +3,7 @@
   "name": "justo",
   "scopeName": "source.justo",
   "aliases": [
-    "JUSTO",
-    "justo"
+    "JUSTO"
   ],
   "fileTypes": [
     "justo",
