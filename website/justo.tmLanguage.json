@@ -1,0 +1,233 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "justo",
+  "scopeName": "source.justo",
+  "aliases": [
+    "JUSTO"
+  ],
+  "fileTypes": [
+    "justo",
+    "juo"
+  ],
+  "patterns": [
+    {
+      "include": "#object"
+    },
+    {
+      "include": "#array"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#pointer"
+    },
+    {
+      "include": "#boolean"
+    },
+    {
+      "include": "#null"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "object": {
+      "name": "meta.mapping.object.justo",
+      "begin": "(?<![A-Za-z0-9_])(o)([0-9]+)(\\{)",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.container.justo"
+        },
+        "2": {
+          "name": "constant.numeric.length.justo"
+        },
+        "3": {
+          "name": "punctuation.section.mapping.begin.justo"
+        }
+      },
+      "end": "(\\})",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.section.mapping.end.justo"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#object-key"
+        },
+        {
+          "include": "#value"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "object-key": {
+      "name": "meta.mapping.key.justo",
+      "begin": "(?<![A-Za-z0-9_])(s)([0-9]+)(\")",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.string.justo"
+        },
+        "2": {
+          "name": "constant.numeric.length.justo"
+        },
+        "3": {
+          "name": "punctuation.definition.string.begin.justo"
+        }
+      },
+      "end": "(\")(?=\\s*:)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.justo"
+        }
+      },
+      "contentName": "string.quoted.double.key.justo"
+    },
+    "array": {
+      "name": "meta.sequence.array.justo",
+      "begin": "(?<![A-Za-z0-9_])(a)([0-9]+)(\\[)",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.array.justo"
+        },
+        "2": {
+          "name": "constant.numeric.length.justo"
+        },
+        "3": {
+          "name": "punctuation.section.sequence.begin.justo"
+        }
+      },
+      "end": "(\\])",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.section.sequence.end.justo"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#value"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "number": {
+      "name": "constant.numeric.typed.justo",
+      "begin": "(?<![A-Za-z0-9_])(l)([0-9]+)([ysilYSuLcCvVhbfqopm])",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.number.justo"
+        },
+        "2": {
+          "name": "constant.numeric.length.justo"
+        },
+        "3": {
+          "name": "entity.name.type.numeric.justo"
+        }
+      },
+      "end": "(?=,|\\]|\\}|$)",
+      "contentName": "constant.numeric.value.justo"
+    },
+    "string": {
+      "name": "string.quoted.double.justo",
+      "begin": "(?<![A-Za-z0-9_])(s)([0-9]+)(\")",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.string.justo"
+        },
+        "2": {
+          "name": "constant.numeric.length.justo"
+        },
+        "3": {
+          "name": "punctuation.definition.string.begin.justo"
+        }
+      },
+      "end": "(\")",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.justo"
+        }
+      },
+      "contentName": "string.unquoted.payload.justo"
+    },
+    "pointer": {
+      "name": "string.quoted.single.pointer.justo",
+      "begin": "(?<![A-Za-z0-9_])(p)([0-9]+)(')",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.pointer.justo"
+        },
+        "2": {
+          "name": "constant.numeric.length.justo"
+        },
+        "3": {
+          "name": "punctuation.definition.pointer.begin.justo"
+        }
+      },
+      "end": "(')",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.pointer.end.justo"
+        }
+      },
+      "contentName": "string.unquoted.pointer-payload.justo"
+    },
+    "boolean": {
+      "name": "constant.language.boolean.justo",
+      "match": "(?<![A-Za-z0-9_])[tf](?![A-Za-z0-9_])"
+    },
+    "null": {
+      "name": "constant.language.null.justo",
+      "match": ";"
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.separator.mapping.justo",
+          "match": ":"
+        },
+        {
+          "name": "punctuation.separator.sequence.justo",
+          "match": ","
+        },
+        {
+          "name": "punctuation.section.brackets.justo",
+          "match": "[\\[\\]{}]"
+        }
+      ]
+    },
+    "value": {
+      "patterns": [
+        {
+          "include": "#object"
+        },
+        {
+          "include": "#array"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#pointer"
+        },
+        {
+          "include": "#boolean"
+        },
+        {
+          "include": "#null"
+        }
+      ]
+    }
+  }
+}
