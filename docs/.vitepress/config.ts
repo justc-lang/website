@@ -51,13 +51,13 @@ export default withMermaid(defineConfig({
                 sidebar: [
                     {
                         text: 'Terminology',
-                        link: '',
-                        base: '/terminology/',
+                        link: '/',
+                        base: '/terminology',
                         collapsed: true,
                         items: [
                             {
                                 text: 'Semi-Bytecode',
-                                link: 'semi-bytecode'
+                                link: '/semi-bytecode'
                             }
                         ]
                     }
