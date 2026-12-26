@@ -25,6 +25,6 @@
   "include": [
     "src",
     "vite.config.ts",
-    "book/.vitepress"
+    "docs/.vitepress"
   ]
 }

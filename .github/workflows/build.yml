@@ -21,8 +21,8 @@ jobs:
       - run: npm run build
       - run: npm run docs:build
       - run: |
-          mkdir -p dist/book
-          cp -r book/.vitepress/dist/* dist/book/
+          mkdir -p dist/docs
+          cp -r docs/.vitepress/dist/* dist/docs/
           cp dist/index.html dist/404.html
           rm index.html
       - uses: cpina/github-action-push-to-another-repository@main

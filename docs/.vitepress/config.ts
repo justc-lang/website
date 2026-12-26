@@ -41,7 +41,7 @@ export default withMermaid(defineConfig({
             target: '_self'
         }
     },
-    base: '/book/',
+    base: '/docs/',
     locales: {
         root: {
             label: 'English',

@@ -4,16 +4,16 @@
   "version": "0.0.0",
   "type": "module",
   "directories": {
-    "doc": "book"
+    "doc": "docs"
   },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "docs:dev": "vitepress dev book",
-    "docs:build": "vitepress build book",
-    "docs:preview": "vitepress preview book"
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
