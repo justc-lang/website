@@ -50,6 +50,10 @@ export default withMermaid(defineConfig({
                 nav: [],
                 sidebar: [
                     {
+                        text: 'Documentation',
+                        link: '/'
+                    },
+                    {
                         text: 'Terminology',
                         link: '/',
                         base: '/terminology',
