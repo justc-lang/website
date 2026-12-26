@@ -1,0 +1,227 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "JUSTC",
+  "scopeName": "source.justc",
+  "fileTypes": [
+    "justc",
+    "juc"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#links"
+    },
+    {
+      "include": "#embedded-js"
+    },
+    {
+      "include": "#embedded-luau"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#builtin-functions"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#type-keywords"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    },
+    {
+      "include": "#identifiers"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-dash.justc",
+          "match": "--.*$"
+        },
+        {
+          "name": "comment.block.justc",
+          "begin": "-\\{",
+          "end": "\\}-"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.justc",
+          "begin": "\"",
+          "end": "\"",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.justc"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.justc"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#string-escapes"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.justc",
+          "begin": "'",
+          "end": "'",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.justc"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.justc"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#string-escapes"
+            }
+          ]
+        }
+      ]
+    },
+    "string-escapes": {
+      "patterns": [
+        {
+          "name": "constant.character.escape.justc",
+          "match": "\\\\(?:[abfnrtv\\\\\"']|x[0-9A-Fa-f]{1,4}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8})"
+        },
+        {
+          "name": "invalid.illegal.escape.justc",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "links": {
+      "name": "string.other.link.justc",
+      "begin": "<(?![<\\s])",
+      "end": ">"
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.justc",
+          "match": "\\b0[xX][0-9A-Fa-f_]+[bB]?\\b"
+        },
+        {
+          "name": "constant.numeric.binary.justc",
+          "match": "\\b0[bB][01_]+[bB]?\\b"
+        },
+        {
+          "name": "constant.numeric.octal.justc",
+          "match": "\\b0[oO][0-7_]+[bB]?\\b"
+        },
+        {
+          "name": "constant.numeric.justc",
+          "match": "(?<![\\w.])[0-9][0-9_]*(?:[.,][0-9][0-9_]*)?(?:[eE][+-]?[0-9][0-9_]*)?[bB]?(?![\\w.])"
+        },
+        {
+          "name": "constant.numeric.justc",
+          "match": "(?<!\\w)[.,][0-9][0-9_]*(?:[eE][+-]?[0-9][0-9_]*)?[bB]?(?!\\w)"
+        }
+      ]
+    },
+    "builtin-functions": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.justc",
+          "match": "(?i)\\b(?:echo|log|logfile|valueof|String(?:::(?:grapheme|codePoint|byte)(?:Reverse|Slice|Length)|::(?:reverse|slice|length)|::(?:trim|repeat|startsWith|endsWith|size|lower|upper|normalize|equalsIgnoreCase|isWhitespace))?|Number|Link|Binary(?:::(?:to|from)(?:Text|DataURL))?|Octal|Hexadecimal|typeid|typeof|JSON(?:\\.(?:parse|stringify))?|file|size|env|config|parseInt|JUSTC(?:\\.(?:parse|execute|stringify|version|lexer))?|TIME|PI|backslash|version|HTTP\\.(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)|math\\.(?:abs|acos|asin|atan|atan2|ceil|cos|clamp|cube|double|exp|factorial|floor|hypot|isPrime|lerp|log|log10|max|min|pow|random|round|sign|sin|sqrt|square|tan|toDegrees|toRadians)|parseNum|Data|JavaScript\\.(?:execute|isAllowed)|Luau\\.(?:execute|compile|isAllowed)|JUSTO\\.(?:parse|stringify|version)|Array::(?:join|includes|indexOf|lastIndexOf|reverse|forEach|push|unshift))\\b(?=\\s*\\()"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.justc",
+          "match": "\\b(?:True|TRUE|False|FALSE|Yes|YES|No|NO|Y|N|Null|NULL|Nil|NIL|Infinity|NaN|undefined|true|false|yes|no|null|nil)\\b"
+        }
+      ]
+    },
+    "type-keywords": {
+      "patterns": [
+        {
+          "name": "storage.type.justc",
+          "match": "\\b(?:number|string|boolean|null|link|path|binary|octal|hexadecimal|object|json|array|nan|infinity|data|auto|num|str|bool|nil|bin|oct|hex|obj|inf|int8|int16|int32|int64|int128|uint8|uint16|uint32|uint64|uint128|float32|float64|float128|cuint8|cuint16|cuint32|cuint64|Window|Promise|Error)\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.justc",
+          "match": "(?<![\\w'])\\b(?:type|global|local|strict|import|export|exports|require|run|output|return|specified|everything|disabled|as|allow|disallow|JavaScript|safe|Luau|class|function|public|private|static|const|define|undefine|echo|log|logfile|space|var|new|lgt|goto|isolated|if|for|while|lambda|from|options|struct|set|to|extends|await|async|try|catch|finally|enum|throw|this|is|isif|then|elseif|or|and|not|nand|nor|xor|xnor|imply|nimply|constructor|destructor)\\b(?![\\w'])"
+        },
+        {
+          "name": "keyword.operator.word.justc",
+          "match": "(?<![\\w'])(?:isn't|isifn't|elseifn't|then't|elsen't|orn't|andn't)(?![\\w'])"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.justc",
+          "match": "!=|<=|>=|<<|>>|&&|!&|\\|\\||!\\||=!|\\?!|\\.\\.|::|\\?\\?|==|\\?=|\\*\\*|\\?:|\\|>|~=|[=<>!~?:&|+*/^%~-]"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.section.braces.justc",
+          "match": "[()\\[\\]{}]"
+        },
+        {
+          "name": "punctuation.separator.justc",
+          "match": "[,.;:]"
+        }
+      ]
+    },
+    "identifiers": {
+      "patterns": [
+        {
+          "name": "variable.other.special.justc",
+          "match": "\\$[A-Za-z_][\\w']*"
+        },
+        {
+          "name": "entity.name.type.justc",
+          "match": "\\b(?:struct|class)\\s+([A-Za-z_][\\w']*)",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.justc"
+            }
+          }
+        },
+        {
+          "name": "variable.other.readwrite.justc",
+          "match": "\\b[A-Za-z_][\\w']*\\b"
+        }
+      ]
+    }
+  }
+}
