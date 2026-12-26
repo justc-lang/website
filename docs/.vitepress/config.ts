@@ -2,6 +2,7 @@ import { defineConfig } from 'vitepress';
 import { transformerTwoslash } from '@shikijs/vitepress-twoslash';
 import { withMermaid } from "vitepress-plugin-mermaid";
 import justc from './justc';
+import justo from './justo';
 
 export default withMermaid(defineConfig({
     title: 'JUSTC',
@@ -90,7 +91,8 @@ export default withMermaid(defineConfig({
     lastUpdated: true,
     markdown: {
         languages: [
-            justc
+            justc,
+            justo
         ],
         codeTransformers: [
             transformerTwoslash()

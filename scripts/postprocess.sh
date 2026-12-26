@@ -30,3 +30,6 @@ rm index.html
 
 cp docs/.vitepress/justc/justc.tmLanguage.json dist/justc.tmLanguage.json
 cp docs/.vitepress/justc/index.ts dist/justc.shiki.ts
+
+cp docs/.vitepress/justo/justo.tmLanguage.json dist/justo.tmLanguage.json
+cp docs/.vitepress/justo/index.ts dist/justo.shiki.ts
