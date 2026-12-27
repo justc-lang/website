@@ -39,20 +39,12 @@
    "density": "4.0"
   }
  ],
- "display_override":["window-controls-overlay","fullscreen","minimal-ui"],
+ "display_override":["fullscreen","minimal-ui"],
  "theme_color":"#6E3BF3","background_color":"#D5C6FA","display":"standalone","orientation":"natural",
  "protocol_handlers":[
   {
     "protocol": "web+justc",
     "url": "/%s"
-  },
-  {
-    "protocol": "web+justcapp",
-    "url": "https://registry.justc.is-a.dev/%s"
-  },
-  {
-    "protocol": "web+justb",
-    "url": "https://cert.justc.is-a.dev/%s"
   }
  ],"categories":["utilities"]
 }
