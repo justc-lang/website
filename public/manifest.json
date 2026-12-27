@@ -45,14 +45,6 @@
   {
     "protocol": "web+justc",
     "url": "/%s"
-  },
-  {
-    "protocol": "web+justcapp",
-    "url": "https://registry.justc.is-a.dev/%s"
-  },
-  {
-    "protocol": "web+justb",
-    "url": "https://cert.justc.is-a.dev/%s"
   }
  ],"categories":["utilities"]
 }
