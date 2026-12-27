@@ -30,8 +30,8 @@ function App() {
             <h1 className='c' id='justc'>JUSTC</h1>
             <p className='rb c desc'>A powerful scripting language designed for automation.</p>
             <div className='flex2' style={{marginTop: '16px'}}>
-              <a className='btn' data-text="Get started" href='/docs/'>Get started</a>
-              <a className='btn2' data-text="News" href='/news/'>News</a>
+              <a className='btn nw' data-text="Get started" href='/docs/'>Get started</a>
+              <a className='btn2' data-text="News" href='/news/' style={{display: 'none'}}>News</a>
             </div>
           </div>
           <div id='logo'>
@@ -48,7 +48,7 @@ function App() {
             <h2 className='c'>Why JUSTC?</h2>
             <hr style={{translate: '0px -16px'}} />
           </div>
-          <div className='flex2 autoX ab'>
+          <div className='flex2 autoX ab af'>
             <div className='fc'>
               <h3>Runs Everywhere, Inluding the Web</h3>
               <p className='rb'>JUSTC supports Ubuntu Linux, Windows, Node.js and modern web browsers.<br /><mark>This website also runs on JUSTC.</mark></p>
@@ -60,7 +60,7 @@ function App() {
             </div>
           </div>
           <hr style={{opacity: 0, marginBlock: '8px'}} />
-          <div className='flex2 autoX ab'>
+          <div className='flex2 autoX ab af'>
             <div className='fc'>
               <h3>Clean and Flexible Syntax</h3>
               <p className='rb'>Designed to make code easier to read, write and maintain. Or create complete chaos that no one will understand. <mark>Your choice.</mark></p>
@@ -77,7 +77,7 @@ function App() {
             <hr style={{translate: '0px -16px'}} />
           </div>
           <a href="https://juststudio.is-a.dev/" target="_blank" style={{alignSelf: 'center', mixBlendMode: 'screen'}} rel="noopener noreferrer">
-            <img src="https://img.juststudio.is-a.dev/banner2.png" style={{height: '500px', width: '940px'}} alt="JustStudio. - a System Development Studio"/>
+            <img src="https://img.juststudio.is-a.dev/banner2.png" style={{maxHeight: '500px', maxWidth: '940px'}} alt="JustStudio. - a System Development Studio" className='autoS' />
           </a>
           <br />
           <a href="https://justc.is-a.dev/license.txt" target="_blank" style={{alignSelf: 'center'}} rel="noopener noreferrer">
