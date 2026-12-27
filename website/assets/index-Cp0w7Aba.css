@@ -935,3 +935,65 @@ h1, h2, h3, h4, h5, h6 {
 h2 mark {
   border-radius: 8px !important;
 }
+
+@media screen and (max-width: 1220px) {
+  .g1 {
+    background: transparent;
+  }
+}
+@media screen and (max-width: 940px) {
+  .af {
+    flex-direction: column;
+  }
+}
+@media screen and (max-width: 520px) {
+  .af .fc {
+    height: fit-content;
+  }
+  .af .fc .nw {
+    text-wrap-mode: wrap;
+  }
+  .fc2 {
+    min-width: fit-content;
+  }
+  .pa {
+    display: none;
+  }
+}
+@media screen and (max-width: 1140px) {
+  .autoS {
+    scale: 0.8;
+    margin-block: -5%;
+  }
+}
+@media screen and (max-width: 830px) {
+  .autoS {
+    scale: 0.7;
+    margin-block: -7%;
+  }
+  #justc {
+    margin-bottom: 8px;
+  }
+}
+@media screen and (max-width: 700px) {
+  .autoS {
+    scale: 0.5;
+    margin-block: -12%;
+  }
+}
+@media screen and (max-width: 490px) {
+  .autoS {
+    scale: 0.4;
+    margin-block: -17%;
+  }
+}
+@media screen and (max-width: 400px) {
+  .autoS {
+    scale: 0.3;
+  }
+}
+@media screen and (max-width: 630px) {
+  #logo {
+    display: none;
+  }
+}
