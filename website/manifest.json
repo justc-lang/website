@@ -1,5 +1,5 @@
 {
- "name": "The JUSTC Programming Language","short_name": "JUSTC","start_url":"https://justc.is-a.dev",
+ "name": "The JUSTC Programming Language Documentation","short_name": "JUSTC","start_url":"https://justc.is-a.dev/docs/",
  "description": "A powerful scripting language designed for automation.",
  "icons": [
   {
@@ -45,6 +45,32 @@
   {
     "protocol": "web+justc",
     "url": "/%s"
+  },
+  {
+    "protocol": "web+justcapp",
+    "url": "https://registry.justc.is-a.dev/%s"
+  },
+  {
+    "protocol": "web+justb",
+    "url": "https://cert.justc.is-a.dev/%s"
+  },
+  {
+    "protocol": "web+justcapi",
+    "url": "https://api.justc.is-a.dev/%s"
   }
- ],"categories":["utilities"]
+ ],"categories":["utilities"],"scope":"https://justc.is-a.dev","scope_extensions": [
+  { "type": "origin", "origin": "https://api.justc.is-a.dev"},
+  { "type": "origin", "origin": "https://registry.justc.is-a.dev"},
+  { "type": "origin", "origin": "https://cert.justc.is-a.dev"},
+  { "type": "origin", "origin": "https://juststudio.is-a.dev"},
+  { "type": "origin", "origin": "https://accounts.juststudio.is-a.dev"},
+  { "type": "origin", "origin": "https://clerk.juststudio.is-a.dev"}
+ ],
+ "name_localized": {
+  "ru": "Документация по Языку Программирования JUSTC"
+ },"description_localized": {
+  "ru": "Мощный скриптовый язык программирования, разработанный для автоматизации."
+ },"start_url_localized": {
+  "ru": "https://justc.is-a.dev/docs/ru/"
+ }
 }
