@@ -130,5 +130,6 @@ export default withMermaid(defineConfig({
         },
     },
     cleanUrls: true,
-    ignoreDeadLinks: true
+    ignoreDeadLinks: true,
+    mpa: true
 }));
