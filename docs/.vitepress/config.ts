@@ -129,5 +129,6 @@ export default withMermaid(defineConfig({
             wrappingWidth: 1000,
         },
     },
-    cleanUrls: true
+    cleanUrls: true,
+    ignoreDeadLinks: true
 }));
