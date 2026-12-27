@@ -94,7 +94,10 @@ export default withMermaid(defineConfig({
                             }
                         ]
                     }
-                ]
+                ],
+                lastUpdated: {
+                    text: 'Изменено'
+                }
             }
         }
     },
@@ -130,6 +133,5 @@ export default withMermaid(defineConfig({
         },
     },
     cleanUrls: true,
-    ignoreDeadLinks: true,
-    mpa: true
+    ignoreDeadLinks: true
 }));
