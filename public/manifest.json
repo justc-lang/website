@@ -39,7 +39,7 @@
    "density": "4.0"
   }
  ],
- "display_override":["window-controls-overlay","fullscreen","minimal-ui"],
+ "display_override":["fullscreen","minimal-ui"],
  "theme_color":"#6E3BF3","background_color":"#D5C6FA","display":"standalone","orientation":"natural",
  "protocol_handlers":[
   {
