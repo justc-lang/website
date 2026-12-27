@@ -1,6 +1,6 @@
 {
- "name": "The JUSTC Programming Language",
- "short_name": "JUSTC",
+ "name": "The JUSTC Programming Language","short_name": "JUSTC","start_url":"https://justc.is-a.dev",
+ "description": "A powerful scripting language designed for automation.",
  "icons": [
   {
    "src": "\/android-icon-36x36.png",
@@ -39,5 +39,20 @@
    "density": "4.0"
   }
  ],
- "theme_color":"#6E3BF3","background_color":"#D5C6FA","display":"standalone"
+ "display_override":["window-controls-overlay","fullscreen","minimal-ui"],
+ "theme_color":"#6E3BF3","background_color":"#D5C6FA","display":"standalone","orientation":"natural",
+ "protocol_handlers":[
+  {
+    "protocol": "web+justc",
+    "url": "/%s"
+  },
+  {
+    "protocol": "web+justcapp",
+    "url": "https://registry.justc.is-a.dev/%s"
+  },
+  {
+    "protocol": "web+justb",
+    "url": "https://cert.justc.is-a.dev/%s"
+  }
+ ],"categories":["utilities"]
 }
