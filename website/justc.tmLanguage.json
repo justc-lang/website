@@ -169,7 +169,7 @@
       "patterns": [
         {
           "name": "storage.type.justc",
-          "match": "\\b(?:number|string|boolean|null|link|path|binary|octal|hexadecimal|object|json|array|nan|infinity|data|auto|num|str|bool|nil|bin|oct|hex|obj|inf|int8|int16|int32|int64|int128|uint8|uint16|uint32|uint64|uint128|float32|float64|float128|cuint8|cuint16|cuint32|cuint64|Window|Promise|Error)\\b"
+          "match": "\\b(?:number|string|boolean|null|link|path|binary|octal|hexadecimal|object|json|array|nan|infinity|data|auto|num|str|bool|nil|bin|oct|hex|obj|inf|int8|int16|int32|int64|int128|uint8|uint16|uint32|uint64|uint128|float32|float64|float128|cuint8|cuint16|cuint32|cuint64|Window|Promise|Error|URL)\\b"
         }
       ]
     },
