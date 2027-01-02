@@ -3504,7 +3504,11 @@ Value Parser::parseUnary(bool doExecute, bool identifierMode, bool doFunctionCal
         return parseBitwiseOR(doExecute, identifierMode, doFunctionCall, ignoreColon);
     }
 
-    return parsePrimary(doExecute, doFunctionCall);
+    Value result = parsePrimary(doExecute, doFunctionCall);
+    while (match(".") || match("[")) {
+        result = parseObjectPropertyAccess(doExecute, false, true, result);
+    }
+    return result;
 }
 
 Value Parser::evaluateLengthOperator(const Value& value) {
@@ -9077,13 +9081,13 @@ Value Parser::parseJsonArray(bool doExecute) {
 
     return result;
 }
-Value Parser::parseObjectPropertyAccess(bool doExecute, bool set) {
+Value Parser::parseObjectPropertyAccess(bool doExecute, bool set, bool fromValue, Value value) {
     std::vector<std::variant<std::string, size_t>> accessChain;
     std::stringstream accessChainStr;
 
-    std::string firstIdentifier = currentToken().value;
+    std::string firstIdentifier = fromValue ? (value.isVariable ? value.variable : value.name) : currentToken().value;
     accessChain.push_back(firstIdentifier);
-    advance();
+    if (!fromValue) advance();
 
     while ((match(".") || match("[")) && position + 1 < tokens.size()) {
         accessChainStr << t2i(currentToken());
@@ -9115,7 +9119,7 @@ Value Parser::parseObjectPropertyAccess(bool doExecute, bool set) {
     if (set) return updateObjectProperty(accessChain, accessChainStr.str());
 
     std::string rootName = std::get<std::string>(accessChain[0]);
-    Value currentValue = resolveVariableValue(rootName, false);
+    Value currentValue = fromValue ? value : resolveVariableValue(rootName, false);
 
     std::string error = "\"" + rootName + "\" is not an object. Attempt to access property or index of not an object";
     auto checkTypeMethods = [&]() -> Value {

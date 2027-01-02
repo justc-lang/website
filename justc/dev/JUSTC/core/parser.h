@@ -1297,7 +1297,7 @@ private:
     Value parseJustcObject(bool doExecute);
     Value parseJsonObject(bool doExecute);
     Value parseJsonArray(bool doExecute);
-    Value parseObjectPropertyAccess(bool doExecute, bool set = false);
+    Value parseObjectPropertyAccess(bool doExecute, bool set = false, bool fromValue = false, Value value = Value::createNull());
     std::shared_ptr<ObjectContext> createObjectContext(bool inheritFromParent);
 
     std::pair<Value, Value::Property> accessProperty(const Value& obj, const std::string& propName, const Access& requestAccess = Access::READ_ONLY);
